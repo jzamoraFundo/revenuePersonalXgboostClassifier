@@ -1,0 +1,43 @@
+
+  {
+  "transaction_method": {
+    "app": [
+      "metapay", "zenpay", "venmo", "zelle", "cashapp", "paypal", 
+      "chime", "googlepay", "applepay", "samsungpay", "squarecash", "square",
+      "\\b(p2p|peer to peer)\\b", "\\bmobile(app)?\\b", "\\bdigital wallet\\b"
+    ],
+    "ach": [
+      "ach", "automated clearing house", "bank transfer", "direct deposit",
+      "echeck", "electronic check", "\\b(acct|account)\\b.*\\btransfer\\b",
+      "\\b(online|internet)\\b.*\\b(banking|transfer)\\b"
+    ],
+    "wire": [
+      "wire transfer", "fedwire", "swift transfer", "international transfer",
+      "\\bwire\\b.*\\b(sent|received|outgoing|incoming)\\b"
+    ],
+    "crypto": [
+      "bitcoin", "crypto", "ethereum", "usdt", "tether", "blockchain",
+      "\\b(crypto|btc|eth)\\b.*\\b(transfer|payment)\\b",
+      "\\bdigital\\b.*\\b(currency|asset)\\b"
+    ],
+    "cash": [
+      "cash", "physical money", "bills", "\\b(cash)\\b.*\\b(deposit|withdrawal)\\b",
+      "\\b(in\\s+person|over\\s+the\\s+counter)\\b"
+    ],
+    "card": [
+      "visa", "card withdraw","mastercard", "amex", "american express", "discover", "checkcard",
+      "bankcard","card", "debit", "credit", "\\b(visa|mastercard|amex)\\b.*\\b(ending|\\*\\d{4})",
+      "\\bcard\\b.*\\b(present|not present|on file)\\b"
+    ],
+    "contactless": [
+      "contactless", "tap to pay", "nfc payment", "\\b(tap|wave)\\b.*\\b(pay|payment)\\b"
+    ],
+    "gift_card": [
+      "gift card", "prepaid card", "store card", "\\b(gift|prepaid)\\b.*\\b(visa|mastercard|amex)\\b"
+    ],
+    "check": [
+      "check", "cheque", "\\bcheck\\b.*\\b(deposit|clear|processed)\\b",
+      "\\b(paper|written)\\b.*\\b(check|payment)\\b"
+    ]
+  }
+}

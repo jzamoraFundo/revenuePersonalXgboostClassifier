@@ -1,0 +1,59 @@
+parquet_load_paths:
+- "data/processed/transactions_personal_ucc_processed.parquet"
+- "data/processed/metadata_transactions_personal_ucc_processed.parquet"
+
+numeric_features:
+- "tx_week_day_tanh"
+- "tx_is_weekend"
+
+categorical_features:
+- "account_type"
+- "account_subtype"
+- "transaction_category"
+- "transaction_subcategory"
+- "institution_name_grouped"
+- "transaction_method"
+- "amount_category"
+- "recurrent_level"
+- "calculated_account_type"
+
+
+
+group_columns_number: 0
+
+text_features:
+- "transaction_description"
+
+is_binary: true 
+
+target_column: "target"
+
+model_path: "models/xgb_transactions_classifier_personal_ucc.joblib"
+
+parameters_path: "models/xgb_transactions_classifier_parameters_personal_ucc.json"
+
+stratify: 0
+save_splits: 0
+
+split_save_paths:
+- "train/data/splits/X_train.csv"
+- "train/data/splits/X_valid.csv"
+- "train/data/splits/X_test.csv"
+- "train/data/splits/y_train.csv"
+- "train/data/splits/y_valid.csv"
+- "train/data/splits/y_test.csv"
+- "train/data/splits/y_train_unencoded.csv"
+- "train/data/splits/y_valid_unencoded.csv"
+- "train/data/splits/y_test_unencoded.csv"
+- "train/data/splits/metadata_train.csv"
+- "train/data/splits/metadata_valid.csv"
+- "train/data/splits/metadata_test.csv"
+
+parquet_engine: "pyarrow"
+
+xgb_base_params:
+  tree_method: hist
+  device: cuda
+  objective: multi:softprob
+  num_class: 11
+  eval_metric: mlogloss

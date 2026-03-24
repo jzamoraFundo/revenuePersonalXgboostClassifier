@@ -1,0 +1,38 @@
+  {
+    "transaction_type": {
+    "deposit": [
+      "\\b(deposit|dep|credit)\\b",
+      "\\b(funds added|money added|balance increase)\\b"
+    ],
+    "purchase": [
+      "\\b(purchase|purch|sale|buy|order|check|payment|charged|charge|pos|debit)\\b",
+      "\\b(paid to|paid at|payment to|payment at)\\b",
+      "\\b(txn|transaction|tx|trxn)\\b.*\\b(store|shop|retail|merchant)\\b"
+    ],
+    "cash_advance": [
+      "\\b(advance|cash advance|salary advance|pay advance|earned wage access|ewa|instant pay|quick cash)\\b",
+    "\\b(advance|payday)\\b.*\\b(funds|money|credit)\\b"
+    ],
+    "withdrawal": [
+      "\\b(withdrawal|withdraw|atm|cash)\\b",
+      "\\b(atm (withdrawal|dispense)|cash (withdrawal|dispense))\\b"
+    ],
+    "return": [
+      "\\b(return|refund|reimbursement)\\b",
+      "\\b(credit adjustment|amount refunded)\\b"
+    ],
+    "reversal": [
+      "\\b(reversal|void|cancel)\\b",
+      "\\b(transaction (reversed|voided|canceled))\\b"
+    ],
+    "fee": [
+      "\\b(fee|charge|penalty|service charge|maintenance fee)\\b",
+      "\\b(monthly charge|annual fee|service cost)\\b"
+    ],
+    "transfer": [
+      "\\b(transfer|xfr|send|receive|wire|ach)\\b",
+      "\\b(money (sent|received)|funds (sent|received))\\b",
+      "\\b(to account|from account|between accounts)\\b"
+    ]      
+  }
+}

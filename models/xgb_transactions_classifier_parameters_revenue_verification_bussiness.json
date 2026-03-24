@@ -1,0 +1,26 @@
+{
+    "best_params": {
+        "max_depth": 6,
+        "learning_rate": 0.13750365772380105,
+        "n_estimators": 373,
+        "subsample": 0.7254442055940572,
+        "colsample_bytree": 0.8018030980144348,
+        "min_child_weight": 1,
+        "gamma": 1.4173369806260105,
+        "reg_lambda": 0.3232111542087337,
+        "reg_alpha": 0.09478777933037279,
+        "scale_pos_weight": 5.7750414923299775
+    },
+    "best_val_score": 0.9993586230785599,
+    "sample_size_optuna": 500000,
+    "n_trials": 20,
+    "is_binary": true,
+    "validation_accuracy": 0.9851742031134173,
+    "validation_auc": 0.9994195824377039,
+    "validation_avg_precision": 0.9986540034042645,
+    "validation_f1": 0.9750623441396509,
+    "test_accuracy": 0.9859154929577465,
+    "test_auc": 0.999399290829682,
+    "test_avg_precision": 0.9985511427935392,
+    "test_f1": 0.9762944479101684
+}

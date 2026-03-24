@@ -1,0 +1,58 @@
+clean_dataset: "data/interim/transactions_personal_ucc_clean.parquet"
+
+pipeline:
+
+  - method: add_keywords_groups
+    args: ["notebooks/exploratory/data/keywords.csv", "notebooks/exploratory/data/keywords_by_transaction.csv"]
+
+  - method: create_categories_with_decision_tree
+    args: ["transaction_amount","transaction_type_id", "amount_category"]
+
+  - method: group_transactions_by_frequence
+    args: [ { institution_name: {value: 3000, group_as: "merged_group"} } ]
+
+  - method: split_column
+    args: [['transaction_category','transaction_subcategory']]
+
+  - method: create_recurrent_levels
+    args: [["account_id","transaction_category","transaction_subcategory","transaction_description","institution_name_grouped"], "recurrent_transactions", "transaction_id", ["non_recurrent","low_recurrent","medium_recurrent"], "recurrent_level"]
+  
+  - method: group_risk
+    args: [[9, 10, 11, 12, 13],14,'transaction_type_id']
+  
+  - method: extract_metadata
+    args: [ ["report_id", "customer_id", "account_id", "transaction_id","transaction_type_text"] ]
+
+
+
+  - method: extract_transaction_information
+    args: [ ["configs/templates/transaction_method.json"], "transaction_description"]
+
+  - method: extract_highrisk_entities
+    args: ["configs/templates/highrisk.json", "transaction_description" ] 
+
+  - method: extract_others_entities
+    args: ["transaction_description"]
+
+  - method: create_date_features
+    args: ["transaction_date", ["month", "day", "week_day", "week_year", "week_month", "is_weekend"], True]
+
+  - method: fill_na
+    args: [["transaction_category", "institution_name_grouped", "transaction_method"], ["available_balance", "current_balance", "transaction_amount", "tx_month", "tx_day", "tx_week_day", "tx_week_month", "tx_week_year", "tx_is_weekend"]]
+  
+  - method: transform_in_tanh
+    args: [["month", "day", "week_day"]]
+
+  - method: drop_unnecesary_columns
+    args: [['report_date','report_days','available_balance','current_balance','institution_name','transaction_name','tx_month','tx_day','tx_week_day']]
+
+
+
+  - method: save_transformed_data
+    args: [["data/processed/transactions_personal_ucc_processed.parquet", "data/processed/metadata_transactions_personal_ucc_processed.parquet"], "pyarrow"]
+    
+
+
+
+
+

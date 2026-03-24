@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data folders
+data/raw/
+data/interim/
+data/processed/
+data/external/
+data/result_service/
+notebooks/exploratory/
+notebooks/exploratory/data
+outputs/train_analysis/
+
+
+# Models
+*.h5
+*.pkl
+*.joblib
+*.pth
+*.ckpt
+*.pb
+*.parquet
+*.csv

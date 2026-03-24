@@ -1,0 +1,9 @@
+{
+    "remove_no_char": "[^a-zA-ZÀ-ÿ\\s']",
+    "remove_aphostrophes": "(?<!\\w)'|'(?!\\w)",
+    "words_without_vowels": "\\b(?!\\w*[aeiouAEIOU])\\w+\\b",
+    "repeated_characters": "\\b(\\w)\\1{2,}\\b",
+    "short_words": "\\b\\w{1,2}\\b",
+    "long_words": "\\b\\w{21,}\\b",
+    "spaces": "\\s+"
+  }

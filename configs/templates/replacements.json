@@ -1,0 +1,22 @@
+{
+    "replacements": {
+        "\\bpur\\b": "purchase",
+        "fbpay": "facebook_pay",
+        "payfbcom": "facebook_pay",
+        "uber_trip": "uber",
+        "rasier": "uber",
+        "cash_app": "cashapp",
+        "\\bsq\\b": "square",
+        "\\busa\\b": "",
+        "\\bft\\b": "fort",
+        "\\bch\\b": "beach",
+        "\\bdeptf\\b": "deptford",
+        "\\bbnkcd\\b": "bankcard",
+        "\\bnsd\\b": "",
+        "\\bbnk\\b": "bank",
+        "\\bmc\\b": "mastercard",
+        "\\bkchn\\b": "",
+        "\\bnyus\\b": "",
+        "\\bdep\\b": "deposit"
+    }
+}

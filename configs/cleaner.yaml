@@ -1,0 +1,17 @@
+raw_dataset: "data/raw/transactions_ucc_model_raw.parquet"
+
+pipeline:
+  - method: clean_regex
+    args: ["configs/templates/clean_patterns.json", ["transaction_description"]]
+  - method: clean_geography
+    args: ["configs/templates/geography.json", ["transaction_description"]]
+  - method: remove_words
+    args: ["configs/templates/stopwords.json", ["transaction_description"]]
+  - method: replace_words
+    args: ["configs/templates/replacements.json", ["transaction_description"]]
+  - method: clean_regex
+    args: ["configs/templates/clean_patterns.json", ["transaction_description"]]
+  - method: save_cleaned_data
+    args: ["data/interim/transactions_personal_ucc_clean.parquet", "pyarrow"]
+
+
